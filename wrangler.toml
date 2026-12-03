@@ -3,8 +3,9 @@ main = "src/index.js"
 compatibility_date = "2026-11-01"
 workers_dev = false
 
+# bunnxr.com itself belongs to the portfolio Worker, which passes every path that is not
+# one of its own files (short links, file links) to this Worker through a service binding.
 routes = [
-  { pattern = "bunnxr.com/*", zone_name = "bunnxr.com" },
   { pattern = "links.bunnxr.com", custom_domain = true },
 ]
 

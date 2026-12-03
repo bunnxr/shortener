@@ -1,6 +1,7 @@
 import { verifyAccess } from "./access.js";
 
-const RESERVED = new Set(["favicon.ico"]);
+// "404" and "index" are pages of the portfolio Worker, which answers bunnxr.com before this one.
+const RESERVED = new Set(["favicon.ico", "404", "index"]);
 const SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 const json = (o, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
