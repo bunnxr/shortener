@@ -80,16 +80,15 @@ $("#logo").onclick = () => showSheet($("#sheet").hidden, true);
 try { showSheet(localStorage.getItem("sheet") === "1"); } catch { showSheet(false); }
 
 // ---- Settings menu (gear, top right) ----
-// theme: OLED black by default. icons: show or hide every icon on the site (the logo and the gear stay).
+// icons: show or hide every icon on the site (the logo and the gear stay). There is no theme setting:
+// the site is dark only, in the portfolio's colours.
 // Both are saved permanently in this browser (localStorage) until changed here again.
 // The <head> sets both on <html> before the page paints, so nothing flashes.
 const SET = {
-  theme: { store: () => localStorage, def: "dark" },
   icons: { store: () => localStorage, def: "on" },
 };
 function applySettings() {
   const ds = document.documentElement.dataset;
-  document.querySelector('meta[name="theme-color"]').content = ds.theme === "light" ? "#fbf8f3" : "#000000";
   document.querySelectorAll("#setMenu [data-set]").forEach((b) => b.setAttribute("aria-pressed", String((ds[b.dataset.set] || SET[b.dataset.set].def) === b.dataset.val)));
 }
 document.querySelectorAll("#setMenu [data-set]").forEach((b) => (b.onclick = () => {
@@ -113,7 +112,7 @@ applySettings();
   const link = document.querySelector('link[rel="icon"]');
   if (!link || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const dark = matchMedia("(prefers-color-scheme: dark)");
-  const icon = (a) => "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='2.5 2 35 35' fill='none' stroke='" + (dark.matches ? "#4fd1bf" : "#0f766e") + "' stroke-width='3.4' stroke-linecap='round'><path d='M15 24C9 14 11 3 16 4C20 5 19 15 19 24'/><path transform='rotate(" + a + " 25.2 24)' d='M25 24C31 14 29 3 24 4C20 5 21 15 21 24'/><rect x='9' y='24' width='22' height='11' rx='5.5'/></svg>");
+  const icon = (a) => "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='2.5 2 35 35' fill='none' stroke='" + (dark.matches ? "#8191dd" : "#1a37c2") + "' stroke-width='3.4' stroke-linecap='round'><path d='M15 24C9 14 11 3 16 4C20 5 19 15 19 24'/><path transform='rotate(" + a + " 25.2 24)' d='M25 24C31 14 29 3 24 4C20 5 21 15 21 24'/><rect x='9' y='24' width='22' height='11' rx='5.5'/></svg>");
   const keys = [[0, 0], [210, 11], [420, -4], [700, 0]]; // [ms, degrees]
   const angle = (t) => { for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) { const [t0, a0] = keys[i - 1], [t1, a1] = keys[i]; return a0 + (a1 - a0) * (t - t0) / (t1 - t0); } return 0; };
   const twitch = () => { const start = performance.now(); const tick = () => { const t = performance.now() - start; link.href = icon(angle(t).toFixed(1)); if (t < 700) setTimeout(tick, 40); }; tick(); };
@@ -560,7 +559,7 @@ function render() {
   });
 }
 
-// ---- QR codes: "styled" (round dots, teal rounded eyes, the bunny in the middle) or "plain" ----
+// ---- QR codes: "styled" (round dots, cobalt rounded eyes, the bunny in the middle) or "plain" ----
 // The choice is remembered. Styled uses error correction H (30%), so the logo hole (about 5% of the
 // modules) still scans; it is drawn from the qrcodejs matrix, with plain as the fallback.
 const QR = { text: "", label: "", style: "styled" };
@@ -579,7 +578,7 @@ function styledQR(text, px) {
   const c = document.createElement("canvas"), x = c.getContext("2d");
   c.width = c.height = px;
   x.fillStyle = "#fff"; x.fillRect(0, 0, px, px);
-  const ink = "#1c1f1d", acc = "#0f766e";
+  const ink = "#1c1f1d", acc = "#1a37c2";
   let hole = Math.round(n * 0.22); if ((n - hole) % 2) hole++; // centred, whole modules
   const h0 = (n - hole) / 2, h1 = h0 + hole;
   const eyeAt = (r, k) => (r < 7 && k < 7) || (r < 7 && k >= n - 7) || (r >= n - 7 && k < 7);

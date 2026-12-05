@@ -340,11 +340,11 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 function lockPage(url, wrong) {
   const where = esc(url.host + url.pathname);
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Protected link</title>
-<style>:root{color-scheme:dark;--bg:#000;--fg:#fff;--mute:#a3a3a3;--line:#333;--acc:#4fd1bf;--bad:#ff6b61}@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#fbf8f3;--fg:#1c1f1d;--mute:#6f726c;--line:#e2dfd7;--acc:#0f766e;--bad:#b3261e}}
+<style>:root{color-scheme:dark;--bg:#050609;--fg:#e6e9f2;--mute:#8b93a7;--line:#1c2030;--acc:#8191dd;--cobalt:#1a37c2;--bad:#ff6b61}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);font:15px/1.5 ui-monospace,"Roboto Mono",Consolas,monospace}
 form{width:min(360px,100%);display:flex;flex-direction:column;gap:14px}svg{color:var(--acc)}h1{margin:0;font-size:1.3rem}p{margin:0;color:var(--mute);font-size:.85rem;word-break:break-all}
 input{width:100%;padding:11px 2px;border:0;border-bottom:2px solid var(--fg);background:transparent;color:inherit;font:inherit;font-size:16px}input:focus{outline:0;border-color:var(--acc)}
-button{padding:12px;border:0;border-radius:4px;background:var(--fg);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}button:hover{background:var(--acc)}.bad{color:var(--bad)}</style></head>
+button{padding:12px;border:0;border-radius:4px;background:var(--fg);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}button:hover{background:var(--cobalt);color:#fff}.bad{color:var(--bad)}</style></head>
 <body><form method="post"><svg viewBox="0 0 40 40" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 24C9 14 11 3 16 4C20 5 19 15 19 24"/><path d="M25 24C31 14 29 3 24 4C20 5 21 15 21 24"/><rect x="9" y="24" width="22" height="11" rx="5.5"/></svg>
 <h1>This link is protected</h1><p>${where}</p>${wrong ? '<p class="bad">Wrong password. Try again.</p>' : ""}
 <input name="pw" type="password" placeholder="Password" autocomplete="current-password" required autofocus><button>Open link</button></form></body></html>`;

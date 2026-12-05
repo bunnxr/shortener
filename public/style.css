@@ -1,21 +1,20 @@
-/* ---- themes ----
-   Dark (the default) is OLED black: pure #000 surfaces, white text, thin grey lines instead of shadows.
-   Light uses the r2-files background (#fbf8f3). The <head> script sets data-theme; app.js switches it. */
-:root{--desk:#000;--paper:#000;--ink:#fff;--mute:#a3a3a3;--line:#262626;--rule:#3d3d3d;--ph:#6b6b6b;--hover:#0d1f1c;--icon:#f2f2f2;--acc:#4fd1bf;--bad:#ff6b61;--shadow:none;--shadow-lg:0 0 0 1px #333;--backdrop:rgba(0,0,0,.75);--mono:"Roboto Mono",ui-monospace,monospace;--umono:"Ubuntu Mono","Roboto Mono",monospace;color-scheme:dark}
-[data-theme=light]{--desk:#fbf8f3;--paper:#fbf8f3;--ink:#1c1f1d;--mute:#6f726c;--line:#e7e2d8;--rule:#bdbab0;--ph:#a4a69f;--hover:#e8f3f0;--icon:#262a28;--acc:#0f766e;--bad:#b3261e;--shadow:0 1px 2px rgba(40,35,25,.07),0 14px 32px -14px rgba(40,35,25,.22);--shadow-lg:0 20px 50px rgba(40,35,25,.3);--backdrop:rgba(40,35,25,.4);color-scheme:light}
+/* ---- colours ----
+   Dark only, with the same palette and cobalt accent as the portfolio (bunnxr.com): near-black
+   surfaces, light grey text, thin lines instead of shadows. Cobalt (--acc) is for fills and borders;
+   text in the accent colour uses the lighter --acc-text, since cobalt is too dark to read on black. */
+:root{--desk:#050609;--paper:#050609;--ink:#e6e9f2;--mute:#8b93a7;--line:#1c2030;--rule:#2a3048;--ph:#5a6278;--hover:#080c1f;--icon:#e6e9f2;--acc:#1a37c2;--acc-text:#8191dd;--bad:#ff6b61;--shadow:none;--shadow-lg:0 0 0 1px #2a3048;--backdrop:rgba(5,6,9,.75);--mono:"Roboto Mono",ui-monospace,monospace;--umono:"Ubuntu Mono","Roboto Mono",monospace;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{max-width:100%;overflow-x:clip} /* phones: the page never pans sideways (clip keeps sticky elements working) */
 body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+:focus-visible{outline:2px solid var(--acc-text);outline-offset:3px}
 .i{flex:none;display:block}
 .ink .f{fill:currentColor;stroke:none}
 /* the r2-files icon tile: 38px, flat, the icon in one ink */
 .tile{width:38px;height:38px;flex:none;display:grid;place-items:center;color:var(--icon)}
-.tile img{width:24px;height:24px;border-radius:4px}
-:root:not([data-theme=light]) .tile img{width:28px;height:28px;padding:3px;border-radius:7px;background:#fff} /* dark favicons stay visible on black */
+.tile img{width:28px;height:28px;padding:3px;border-radius:7px;background:#fff} /* dark favicons stay visible on black */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1120px;margin:0 auto;padding:30px 20px 22px}
 .logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
 .ib{width:40px;height:40px;display:grid;place-items:center;flex:none;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--mute);transition:color .15s,border-color .15s,background .15s}
@@ -55,10 +54,10 @@ h1{margin:0 0 20px;font:700 1.7rem/1.1 var(--umono);letter-spacing:-.02em}
 .bar input{flex:1;min-width:0;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:10px 2px;font:400 1rem var(--mono)}
 input::placeholder{color:var(--ph)}
 .bar button{background:var(--ink);color:var(--paper);border:0;border-radius:4px;padding:11px 22px;font:500 .9rem var(--mono)}
-.bar button:hover{background:var(--acc)}
+.bar button:hover{background:var(--acc);color:#fff}
 /* "already shortened" note under the link box */
 .dup{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:5px;font:400 .8rem var(--mono);color:var(--mute)}
-.dup a{color:var(--acc);font-weight:500;text-decoration:none;word-break:break-all}
+.dup a{color:var(--acc-text);font-weight:500;text-decoration:none;word-break:break-all}
 .dup a:hover{text-decoration:underline}
 .dup small{flex-basis:100%;font-size:.72rem}
 label.check{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--ink);cursor:pointer}
@@ -83,11 +82,11 @@ main{max-width:760px;margin:0 auto;padding:0 20px 70px}
 .item>.tile{margin-top:1px}
 .body{flex:1;min-width:0}
 .body h3{margin:0;font-size:1rem;font-weight:650}
-.body a{font:500 .88rem var(--mono);color:var(--acc);text-decoration:none}
+.body a{font:500 .88rem var(--mono);color:var(--acc-text);text-decoration:none}
 .body a:hover{text-decoration:underline}
 .dest,.meta{font:400 .78rem var(--mono);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dest a{color:inherit;text-decoration:none}
-.dest a:hover{color:var(--acc);text-decoration:underline}
+.dest a:hover{color:var(--acc-text);text-decoration:underline}
 @media(hover:none){.dest a{text-decoration:underline dotted}}
 .acts{display:flex;gap:6px}
 .item .acts button,.ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;border:1px solid var(--line);border-radius:4px;padding:5px 11px;font:500 .78rem var(--mono)}
@@ -191,10 +190,10 @@ select option{background:var(--paper);color:var(--ink)}
 .r2chosen b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
 .r2note{margin:16px 0 0;font:400 .75rem var(--mono);color:var(--mute)}
 .r2d .acts .pri{background:var(--ink);color:var(--paper);border:0}
-.r2d .acts .pri:hover{background:var(--acc)}
+.r2d .acts .pri:hover{background:var(--acc);color:#fff}
 .r2d .acts{justify-content:flex-end;margin-top:16px}
 .r2d .acts button{background:transparent;border:1px solid var(--line);border-radius:4px;padding:8px 16px;font:500 .8rem var(--mono)}
 .r2d .acts #r2create{background:var(--ink);color:var(--paper);border:0}
-.r2d .acts #r2create:hover{background:var(--acc)}
+.r2d .acts #r2create:hover{background:var(--acc);color:#fff}
 .item .acts{flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:640px){.r2d .acts button{flex:1;min-height:42px}}
