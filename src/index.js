@@ -340,7 +340,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 function lockPage(url, wrong) {
   const where = esc(url.host + url.pathname);
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Protected link</title>
-<style>:root{color-scheme:dark;--bg:#050609;--fg:#e6e9f2;--mute:#8b93a7;--line:#1c2030;--acc:#8191dd;--cobalt:#1a37c2;--bad:#ff6b61}
+<style>:root{color-scheme:dark;--bg:#242424;--fg:#e6e9f2;--mute:#8b93a7;--line:#3a3a3a;--acc:#8191dd;--cobalt:#1a37c2;--bad:#ff6b61}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);font:15px/1.5 ui-monospace,"Roboto Mono",Consolas,monospace}
 form{width:min(360px,100%);display:flex;flex-direction:column;gap:14px}svg{color:var(--acc)}h1{margin:0;font-size:1.3rem}p{margin:0;color:var(--mute);font-size:.85rem;word-break:break-all}
 input{width:100%;padding:11px 2px;border:0;border-bottom:2px solid var(--fg);background:transparent;color:inherit;font:inherit;font-size:16px}input:focus{outline:0;border-color:var(--acc)}

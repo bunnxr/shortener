@@ -2,7 +2,7 @@
    Dark only, with the same palette and cobalt accent as the portfolio (bunnxr.com): near-black
    surfaces, light grey text, thin lines instead of shadows. Cobalt (--acc) is for fills and borders;
    text in the accent colour uses the lighter --acc-text, since cobalt is too dark to read on black. */
-:root{--desk:#050609;--paper:#050609;--ink:#e6e9f2;--mute:#8b93a7;--line:#1c2030;--rule:#2a3048;--ph:#5a6278;--hover:#080c1f;--icon:#e6e9f2;--acc:#1a37c2;--acc-text:#8191dd;--bad:#ff6b61;--shadow:none;--shadow-lg:0 0 0 1px #2a3048;--backdrop:rgba(5,6,9,.75);--mono:"Roboto Mono",ui-monospace,monospace;--umono:"Ubuntu Mono","Roboto Mono",monospace;color-scheme:dark}
+:root{--desk:#242424;--paper:#242424;--ink:#e6e9f2;--mute:#8b93a7;--line:#3a3a3a;--rule:#404040;--ph:#787878;--hover:#2e2e2e;--icon:#e6e9f2;--acc:#1a37c2;--acc-text:#8191dd;--bad:#ff6b61;--shadow:none;--shadow-lg:0 0 0 1px #404040;--backdrop:rgba(36,36,36,.75);--mono:"Roboto Mono",ui-monospace,monospace;--umono:"Ubuntu Mono","Roboto Mono",monospace;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{max-width:100%;overflow-x:clip} /* phones: the page never pans sideways (clip keeps sticky elements working) */
